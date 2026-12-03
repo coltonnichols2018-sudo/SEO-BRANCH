@@ -321,7 +321,7 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 3px; p
 .tr-tools .search-field { flex: 1 1 260px; }
 .tr-tools .search-field input { min-height: 46px; padding: .55rem .3rem; font-size: 1rem; }
 .switch { display: inline-flex; align-items: center; gap: .55rem; font: 600 .95rem var(--f-head); cursor: pointer; min-height: 44px; }
-.switch input { width: 22px; height: 22px; accent-color: var(--blue); }
+.switch input { width: 24px; height: 24px; accent-color: var(--blue); }
 .tr-body { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: .6rem; max-height: 70vh; overflow: auto; overscroll-behavior: contain; }
 .seg { display: grid; grid-template-columns: 4.2rem 1fr; gap: .75rem; padding: .55rem .6rem; border-radius: 10px; font-size: 1.02rem; line-height: 1.6; }
 .seg .t { font: 700 .85rem var(--f-head); color: var(--link); background: light-dark(#e6effc, #1c2a40); border: 0; border-radius: 8px; height: 2rem; cursor: pointer; text-decoration: none; display: grid; place-items: center; }
@@ -355,7 +355,7 @@ mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 3px; p
 .err-msg { color: light-dark(#b3261e, #ff8a80); font: 600 .92rem var(--f-head); margin: 0; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .check { display: flex; gap: .7rem; align-items: flex-start; font-size: 1rem; cursor: pointer; }
-.check input { width: 22px; height: 22px; margin-top: .2rem; accent-color: var(--blue); flex: none; }
+.check input { width: 24px; height: 24px; margin-top: .2rem; accent-color: var(--blue); flex: none; }
 .already { border: 2px solid var(--blue); border-radius: var(--r); padding: 1rem 1.1rem; background: light-dark(#f2f7ff, #17233a); }
 .already h3 { font-size: 1.05rem; margin-bottom: .5rem; }
 .already ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
@@ -540,3 +540,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 }
 .svc-more summary { font: 700 1rem var(--f-head); cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--link); }
 .svc-more[open] summary { margin-bottom: .5rem; }
+@media (max-width: 860px) {
+  .about-grid .kirk-photo { max-width: 230px; }
+  .devo img { max-width: 190px; }
+}

@@ -38,7 +38,7 @@
     afterlife: 'Death & eternity', jesus: 'God & Jesus Christ', history: 'Church history & holidays', kingdom: 'The Kingdom of God'
   };
   // Episodes with audio bundled into this preview (the live site would play every episode from archive.org).
-  const LOCAL = { '040': 'audio/ep040.m4a', '039': 'audio/ep039.m4a', '036': 'audio/ep036.m4a', '035': 'audio/ep035.m4a' };
+  const LOCAL = { '040': 'audio/ep040.mp3', '039': 'audio/ep039.mp3', '036': 'audio/ep036.mp3', '035': 'audio/ep035.mp3' };
   const LINKS = {
     apple: 'https://podcasts.apple.com/us/podcast/bible-faq-with-kirk-van/id1452885271',
     spotify: 'https://open.spotify.com/show/3RBLZY5aYLuXd5JQ2KL3jv',
@@ -345,6 +345,7 @@
               <option value="old"${state.sort === 'old' ? ' selected' : ''}>Oldest first</option>
             </select></label>
         </div>
+        <h2 class="sr-only">Matching episodes</h2>
         <div id="lib-results"></div>
         <section class="hits" id="lib-hits" aria-labelledby="hits-h" hidden></section>
       </div>`;
@@ -639,7 +640,7 @@
           ${app(LINKS.spotify, '#117a36', '', 'Spotify', 'Phone, computer or web')}
           ${app(LINKS.youtube, '#c4302b', '', 'YouTube', 'Watch the video episodes')}
           ${app(LINKS.amazon, '#1f3b73', '', 'Amazon Music', 'Alexa and Echo devices too')}
-          ${app(LINKS.overcast, '#b85000', '', 'Overcast', 'A favourite iPhone app')}
+          ${app(LINKS.overcast, '#b85000', '', 'Overcast', 'A favorite iPhone app')}
           ${app(LINKS.audible, '#8f5300', '', 'Audible', 'With your Amazon account')}
         </div>
         <h2 style="font-size:1.25rem">Other apps</h2>
@@ -746,7 +747,7 @@
         <header class="page-head prose">
           <span class="tag">Free · about one hour</span>
           <h1 style="margin-top:.7rem">Into His Marvelous Light</h1>
-          <p class="lede">A Bible study that explains God’s plan of salvation in a simple, one-lesson format. We’re honoured to endorse and share this free resource.</p>
+          <p class="lede">A Bible study that explains God’s plan of salvation in a simple, one-lesson format. We’re honored to endorse and share this free resource.</p>
           <p>Whatever your current knowledge of God’s Word, this brief study will be time well spent. Keep a Bible nearby as you go: the study comes in King James Version and New International Version formats, so either translation works well.</p>
           <p>Before you begin, take a moment to ask the Lord to guide you. Let your prayer be King David’s: “Open my eyes so that I can see all the wonderful things in your teachings” (Psalm 119:18, ERV).</p>
           <div class="actions" style="margin-top:1.5rem">
@@ -770,9 +771,9 @@
           <div class="prose">
             <h1>Hello, I’m Kirk.</h1>
             <p class="lede">Welcome to my website. KirkVan.com is my online hub for sharing the ministry resources I have developed, and occasionally some thoughts in brief written posts and videos.</p>
-            <p>Kirk VanOoteghem has been passionately involved in the study of Scripture and in ministry all of his adult life. He serves as Executive Pastor at River of Life in Muncie, Indiana (2004 to present), working mainly in pastoral counselling, Bible teaching and operational oversight. He is also an Adjunct Instructor for International Bible College at Jerusalem (IBCJ).</p>
+            <p>Kirk VanOoteghem has been passionately involved in the study of Scripture and in ministry all of his adult life. He serves as Executive Pastor at River of Life in Muncie, Indiana (2004 to present), working mainly in pastoral counseling, Bible teaching and operational oversight. He is also an Adjunct Instructor for International Bible College at Jerusalem (IBCJ).</p>
             <p>He became a licensed minister with the United Pentecostal Church International in 2000 and has been ordained since 2007.</p>
-            <p>Kirk is a devoted husband and father. His wife, Tammy, and their three adult children are all actively involved in the church community and ministry. He enjoys studying, teaching and writing, especially in Bible, theology, apologetics and counselling, and is also accomplished in information technology. Away from the desk you’ll find him reading or out in nature on an outdoor adventure.</p>
+            <p>Kirk is a devoted husband and father. His wife, Tammy, and their three adult children are all actively involved in the church community and ministry. He enjoys studying, teaching and writing, especially in Bible, theology, apologetics and counseling, and is also accomplished in information technology. Away from the desk you’ll find him reading or out in nature on an outdoor adventure.</p>
             <h2>Education</h2>
             <ul class="facts">
               <li><b>PhD (ABD), Theological Studies</b>Columbia Biblical Seminary of Columbia International University</li>
@@ -783,7 +784,7 @@
             <h2>Ministries</h2>
             <ul class="facts">
               <li><b><a href="#answers">Bible FAQ with Kirk Van</a></b>A podcast giving brief, thoughtful, biblical answers to listener questions about God, the Bible and the spiritual life.</li>
-              <li><b><a href="${LINKS.mm}" target="_blank" rel="noopener">MarriageMoment.org ↗</a></b>Over 100 original articles for protecting and strengthening marriages: biblical principles, practical advice, research and counselling insight.</li>
+              <li><b><a href="${LINKS.mm}" target="_blank" rel="noopener">MarriageMoment.org ↗</a></b>Over 100 original articles for protecting and strengthening marriages: biblical principles, practical advice, research and counseling insight.</li>
             </ul>
             <div class="actions"><a class="btn" href="#ask">Ask Kirk a question</a><a class="btn btn-ghost" href="${LINKS.fbKirk}" target="_blank" rel="noopener">Follow on Facebook ↗</a></div>
           </div>
@@ -970,15 +971,6 @@
       if (open) $('#site-nav a').focus();
       return;
     }
-    const th = t.closest('[data-theme-toggle]');
-    if (th) {
-      const root = document.documentElement;
-      const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = isDark ? 'light' : 'dark';
-      try { localStorage.setItem('bfaq-theme', root.dataset.theme); } catch (e) {}
-      syncTheme();
-      return;
-    }
     const more = $('.nav-more');
     if (more && more.open && !t.closest('.nav-more')) more.open = false;
   });
@@ -989,15 +981,17 @@
       const more = $('.nav-more'); if (more && more.open) { more.open = false; $('summary', more).focus(); }
     }
   });
-  function syncTheme() {
-    const root = document.documentElement;
-    const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode'));
-    $('meta[name="theme-color"]').setAttribute('content', isDark ? '#131518' : '#065FD5');
-  }
-  // make the dark/light icon match the system choice when nothing is saved
-  if (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
-  syncTheme();
+  // keep the browser bar colour in step with the theme the viewer or system chose
+  (function themeColor() {
+    const set = () => {
+      const t = document.documentElement.dataset.theme;
+      const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      $('meta[name="theme-color"]').setAttribute('content', dark ? '#131518' : '#065FD5');
+    };
+    set();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', set);
+    new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
 
   /* ---------- boot ---------- */
   fetch('data/episodes.json').then((r) => r.json()).then((list) => {

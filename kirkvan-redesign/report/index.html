@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KirkVan.com redesign recommendations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Montserrat:wght@600;700;800&display=swap">
+<style>
+/*
+  VOICE   A short consultant's memo for a pastor: plain, specific, no jargon without a gloss.
+  IDEA    A before/after field report: each upgrade is one card that reads problem, evidence, effort, picture.
+  PICTURE Real screenshots of kirkvan.com today beside the redesign.
+  COLOUR  Kirk's own blue #065FD5 and charcoal on white; effort shown as small labelled badges.
+  TYPE    Montserrat headings (his wordmark), Literata text. LAYOUT: one reading column, figures wider.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131518);--ink:light-dark(#1d2126,#e9ebee);--ink2:light-dark(#4a4f56,#b4bac2);--line:light-dark(#dfe2e6,#33383e);--soft:light-dark(#f3f5f8,#1c1f23);--blue:#065FD5;--link:light-dark(#0550b8,#8ab8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Literata",Georgia,serif;overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;margin:.2em 0 .4em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:800;margin:0 0 .5em}
+h3{font-size:16px;font-weight:700;margin:1.1em 0 .3em}
+.top{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.top a{color:#fff}
+.top .wrap>p{max-width:44rem;font-size:19px;color:#e6eefc}
+.wrap{max-width:920px;margin:0 auto}
+.pad{padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:.4em;min-height:48px;padding:.7em 1.3em;border-radius:999px;background:#fff;color:#054fb3!important;font:700 16px "Montserrat",sans-serif;text-decoration:none;margin-top:.6em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0 0}
+.kpis div{background:rgb(255 255 255 / .12);border-radius:14px;padding:14px 16px}
+.kpis b{display:block;font:800 26px/1.1 "Montserrat",sans-serif}
+.kpis span{font:600 14px/1.3 "Montserrat",sans-serif;color:#dbe7fb}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.lead{font-size:18px;color:var(--ink2);max-width:46rem}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px "Montserrat",sans-serif;color:var(--ink2)}
+td:first-child{font-family:"Montserrat",sans-serif;font-weight:700;font-size:14px}
+.eff{display:inline-block;font:700 12.5px "Montserrat",sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.e1{background:light-dark(#e3f4e8,#173222);color:light-dark(#1d6b38,#8fd9a8)}
+.e2{background:light-dark(#fff1d6,#3a2c10);color:light-dark(#8a5a00,#f2c66d)}
+.e3{background:light-dark(#fde4e1,#3d1c19);color:light-dark(#9b2c20,#f5a399)}
+.up{counter-increment:up}
+.up h2::before{content:counter(up) ". ";color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.facts div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15.5px}
+.facts b{display:block;font:700 13px "Montserrat",sans-serif;color:var(--ink2);margin-bottom:4px}
+figure{margin:18px 0 0}
+figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figure.narrow img{max-width:min(100%,420px)}
+figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.note{background:var(--soft);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 12px 12px 0;font-size:15.5px}
+ol.order li{margin:.35em 0}
+.scroll{overflow-x:auto}
+footer{padding:30px 0 60px;font-size:14px;color:var(--ink2)}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p style="font:700 15px Montserrat,sans-serif;margin:0;color:#dbe7fb">Bible FAQ with Kirk Van · website review · December 2026</p>
+    <h1>Kirk’s answers are excellent. The website hides them.</h1>
+    <p>Kirk has recorded 65 thoughtful answers, about 28 hours of teaching, but on kirkvan.com they sit in one long list of posts with no topics, no search inside the audio and a heavy, dated mobile layout. The redesign puts the answers first. Below is each upgrade, the evidence behind it, and how hard it is to bring to his WordPress site.</p>
+    <a class="btn" href="https://claude.ai/artifact/5EVvy1Xn6WT7wrnTdTuESJ">Open the working redesign →</a>
+    <div class="kpis">
+      <div><b>37 → 0</b><span>third-party scripts on the home page</span></div>
+      <div><b>1 → 12</b><span>ways to browse (one category today, 12 topics)</span></div>
+      <div><b>0 → 28 h</b><span>of teaching searchable word by word</span></div>
+      <div><b>0</b><span>accessibility errors (automated check, light and dark)</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="pad">
+<div class="wrap">
+
+<section>
+  <h2>At a glance</h2>
+  <p class="lead">Effort means applying it to the existing WordPress site. <span class="eff e1">Easy</span> is an afternoon in the dashboard, <span class="eff e2">Medium</span> is a plugin plus some setup, <span class="eff e3">Bigger</span> means theme work or a developer.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Upgrade</th><th>Problem it fixes</th><th>Effort</th></tr></thead>
+    <tbody>
+      <tr><td>1. Answers library with topics</td><td>41 posts in one category, zero tags, nothing to browse by</td><td><span class="eff e2">Medium</span></td></tr>
+      <tr><td>2. Search inside every answer</td><td>28 hours of teaching invisible to site search and Google</td><td><span class="eff e2">Medium</span></td></tr>
+      <tr><td>3. Ask flow</td><td>Question form starts about 1,700px down the phone page, every field required</td><td><span class="eff e1">Easy</span></td></tr>
+      <tr><td>4. Episode player</td><td>Heavy Castbox embed (8 scripts) that showed blank on mobile; no speed or resume</td><td><span class="eff e2">Medium</span></td></tr>
+      <tr><td>5. Listen page</td><td>18 badges, three of them for services that have shut down</td><td><span class="eff e1">Easy</span></td></tr>
+      <tr><td>6. Mobile header</td><td>Logo and four stacked social icons fill the top of every phone screen</td><td><span class="eff e3">Bigger</span></td></tr>
+      <tr><td>7. Speed</td><td>37 external scripts and 17 stylesheets on the home page</td><td><span class="eff e1">Easy</span></td></tr>
+      <tr><td>8. SEO basics</td><td>No meta description, no podcast schema, favicon used as share image, broken feed details</td><td><span class="eff e1">Easy</span></td></tr>
+      <tr><td>9. God’s Big Picture</td><td>6,684px-tall phone page with nine embedded videos (4 MB of HTML)</td><td><span class="eff e1">Easy</span></td></tr>
+      <tr><td>10. Accessibility &amp; readability</td><td>19 of 25 home-page images without useful alt text; small text</td><td><span class="eff e1">Easy</span></td></tr>
+      <tr><td>11. Honest freshness &amp; typos</td><td>“New episodes added frequently”, but the last episode was June 2021</td><td><span class="eff e1">Easy</span></td></tr>
+    </tbody>
+  </table></div>
+  <figure><img src="img/home-phone.jpg" alt="Phone home page today: logo, four social icons and a slider fill the screen. Redesign: a search box asking 'What's your Bible question?' with Kirk's photo and stats." width="800" height="846" loading="lazy"><figcaption>The first phone screen, today and redesigned. Today the logo, social icons and a three-slide slider fill it; the redesign leads with the visitor’s question.</figcaption></figure>
+</section>
+
+<div style="counter-reset:up">
+
+<section class="up">
+  <h2>Answers library with topics</h2>
+  <div class="facts">
+    <div><b>Problem</b>Visitors come with a question, but there is no way to find whether Kirk has answered it except scrolling post by post. Every episode sits in one category, “Podcast Episodes”, with no tags; the “Devotional Posts” category is empty.</div>
+    <div><b>Evidence</b>The site’s own data (WordPress REST API): 41 posts, 1 category, 0 tags. The sidebar lists 20 recent posts and 17 monthly archives, which is browsing by date, not by subject. Leading Q&amp;A shows (Ask Pastor John, GotQuestions) let people search by topic, title or episode number.</div>
+    <div><b>In the redesign</b>All 65 questions in one searchable page, filed under 12 topics, sortable by newest, most played or episode order. Typing “Sabbath” finds Episode 010 instantly.</div>
+    <div><b>On WordPress</b><span class="eff e2">Medium</span> Add tags or a “Topic” category to the 41 posts (about an hour), list each post’s questions in its excerpt, then add a filterable list with a search-and-filter plugin or the Query Loop block.</div>
+  </div>
+</section>
+
+<section class="up">
+  <h2>Search inside every answer</h2>
+  <div class="facts">
+    <div><b>Problem</b>Most of what Kirk teaches is spoken, so neither the site search nor Google can see it. Someone searching “guardian angels” or “Azazel” never reaches the answer.</div>
+    <div><b>Evidence</b>41 episodes add up to 1,697 minutes. YouTube already holds automatic captions for every episode. Only 5 question titles mention angels, but the transcripts show Kirk discusses angels 89 times in 12 episodes.</div>
+    <div><b>In the redesign</b>Every episode has a read-along transcript. Tap a time and the audio plays from that moment, and the passage being heard is highlighted. Site search covers every word.</div>
+    <div><b>On WordPress</b><span class="eff e2">Medium</span> Paste each transcript into its post inside a collapsible block (YouTube Studio lets Kirk download his captions). WordPress search and Google then index it. The captions need a light proofread: names come out as “Curt Van”, for example.</div>
+  </div>
+  <figure class="narrow"><img src="img/search-phone.jpg" alt="Redesign on a phone: search results for 'angels' inside the answers, with timestamps to play from." width="360" height="780" loading="lazy"><figcaption>Searching “angels” on a phone: matching moments with timestamps that play from that point.</figcaption></figure>
+</section>
+
+<section class="up">
+  <h2>Ask flow</h2>
+  <div class="facts">
+    <div><b>Problem</b>Asking is the heart of the show, but the Contact page makes people read three options before reaching the form, which requires name, location and email and needs JavaScript. The page links to facebook.com/BibleFAQwithKirkVan while the header links to RevKirkVan.</div>
+    <div><b>Evidence</b>On a 360px phone the web form starts about 1,700px down the page (see the to-scale comparison). Asking for an email and full name up front is a known reason people abandon short forms.</div>
+    <div><b>In the redesign</b>The question box comes first. Name, city and email are optional, with a clear “read on air” consent. As you type, “Kirk may have answered this already” suggests matching episodes. Email and Facebook stay as side options, with one Facebook page.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> In the Jetpack or WPForms form: move it to the top, make fields optional, add the consent checkbox, and pick one Facebook page. The “already answered” suggestions are <span class="eff e2">Medium</span> (a small script or plugin).</div>
+  </div>
+  <figure class="narrow"><img src="img/ask-length.jpg" alt="Full-length phone pages to scale: today's contact page with the form at the very bottom, beside the redesign with the question box at the top." width="528" height="1264" loading="lazy"><figcaption>Both pages at the same scale. Today the form is the last thing on the page; in the redesign it is the first.</figcaption></figure>
+</section>
+
+<section class="up">
+  <h2>Episode player</h2>
+  <div class="facts">
+    <div><b>Problem</b>Each episode page embeds a Castbox player: 8 extra scripts plus its own page inside the page. In our mobile capture the player area showed blank, and on desktop it leaves about 400px of empty space. There is no speed control and no “continue where you left off”.</div>
+    <div><b>Evidence</b>Listening is the main channel: archive.org reports 12,343 downloads of the MP3s (Episode 040 alone: 2,927), while most YouTube videos have under 40 views. Older listeners in particular benefit from large controls and speed options.</div>
+    <div><b>In the redesign</b>A large Play button on every episode; a player that stays at the bottom while you browse; back 15 s, forward 30 s, speed from 1× to 2×, resume position, and phone lock-screen controls. In this preview four episodes play on the page; the live version would play all 41 from the files Kirk already hosts.</div>
+    <div><b>On WordPress</b><span class="eff e2">Medium</span> A podcast plugin such as Seriously Simple Podcasting or PowerPress gives a fast player with speed control using the existing archive.org MP3s. A player that keeps going between pages is <span class="eff e3">Bigger</span> (theme work).</div>
+  </div>
+  <figure><img src="img/episode-phone.jpg" alt="Episode page on a phone: today the player area is blank; redesign shows the questions as speech bubbles and a large play button." width="800" height="846" loading="lazy"><figcaption>Episode 040 on a phone.</figcaption></figure>
+</section>
+
+<section class="up">
+  <h2>Listen page</h2>
+  <div class="facts">
+    <div><b>Problem</b>18 service badges in one block, including Google Play Music (closed 2020), Google Podcasts (closed 2024) and Stitcher (closed 2023). Dead links make the whole page feel abandoned.</div>
+    <div><b>Evidence</b>Links checked against the current services. Ask Pastor John shows just two buttons, Apple and Spotify.</div>
+    <div><b>In the redesign</b>Six popular apps as large buttons, the rest as a short list, the RSS address with a Copy button, and “listen right here”.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> Edit the page: remove the three dead services and put the big six first.</div>
+  </div>
+  <figure><img src="img/listen-phone.jpg" alt="Listen page on a phone, today and redesigned." width="800" height="846" loading="lazy"></figure>
+</section>
+
+<section class="up">
+  <h2>Mobile header and navigation</h2>
+  <div class="facts">
+    <div><b>Problem</b>On a phone, the logo and four stacked social icons take the top of every page, and the menu is hidden behind a “Menu” bar further down.</div>
+    <div><b>Evidence</b>Phone screenshots of every page (home, contact, podcast, episode and study). WCAG 2.2 also asks that focused items are never hidden by fixed bars.</div>
+    <div><b>In the redesign</b>A slim header with the logo, an “Ask Kirk” button that is always visible, and a full-width menu. Social links move to the footer.</div>
+    <div><b>On WordPress</b><span class="eff e3">Bigger</span> The current Vantage theme decides this layout. Options: a child theme with CSS changes, or move to a modern block theme where the header is editable.</div>
+  </div>
+  <figure><img src="img/home-desktop.jpg" alt="Desktop home page today and redesigned." width="1582" height="561" loading="lazy"><figcaption>Desktop home page, today and redesigned.</figcaption></figure>
+</section>
+
+<section class="up">
+  <h2>Speed</h2>
+  <div class="facts">
+    <div><b>Problem</b>The home page loads 37 external scripts and 17 stylesheets: about 13 for the Facebook page widget, 8 for Castbox, 5 for the slider, plus jQuery, Font Awesome and two font families. The HTML alone is 268 KB.</div>
+    <div><b>Evidence</b>Counted from the rendered home page. Google’s PageSpeed service was rate-limited during the review, so these counts come from the page code rather than a PageSpeed score.</div>
+    <div><b>In the redesign</b>The home page is 13 requests and about 590 KB including Kirk’s photo, artwork and fonts, with no third-party scripts.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> Remove the Facebook page widget and the slider, and use a “lite” YouTube embed plugin that loads the video only when tapped.</div>
+  </div>
+</section>
+
+<section class="up">
+  <h2>SEO basics</h2>
+  <div class="facts">
+    <div><b>Problem</b>Google and Facebook get almost nothing to describe the site, and podcast apps get an incomplete feed.</div>
+    <div><b>Evidence</b>Home page: no meta description, no structured data, share image is the favicon. All 41 posts use the same generic featured image. RSS feed: file sizes set to 0, http links, artwork on http, no episode durations.</div>
+    <div><b>In the redesign</b>A written description per page, PodcastSeries and PodcastEpisode structured data, Kirk’s podcast art as the share image, and episode titles that state the question.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> Yoast or Rank Math for descriptions and share images; a podcast plugin (as in 4) produces correct schema and a valid feed.</div>
+  </div>
+</section>
+
+<section class="up">
+  <h2>God’s Big Picture study</h2>
+  <div class="facts">
+    <div><b>Problem</b>Nine embedded YouTube videos stacked on one page: 6,684px tall on a phone and 4 MB of HTML. There is no way for a group member to see where they are.</div>
+    <div><b>Evidence</b>Phone capture and page size. The page also misspells the author (“Vaughn”, “Vaugh Roberts”) and says “Buy the the book”.</div>
+    <div><b>In the redesign</b>A tidy list of nine units, each with its reading, study guide and video link, plus “Done” ticks and a progress bar saved on the device.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> Replace embeds with links or lite embeds and fix the typos. Progress ticks are <span class="eff e2">Medium</span>.</div>
+  </div>
+  <figure class="narrow"><img src="img/study-length.jpg" alt="God's Big Picture page to scale on a phone: today about 6,700px tall, redesign much shorter." width="384" height="1396" loading="lazy"><figcaption>Both pages at the same scale on a phone.</figcaption></figure>
+</section>
+
+<section class="up">
+  <h2>Accessibility and readability</h2>
+  <div class="facts">
+    <div><b>Problem</b>Images without useful descriptions, a muddled heading structure, and small text in places. Many listeners are older adults; research cited by Nielsen Norman Group finds website task performance declines about 0.8% a year from age 25 to 60.</div>
+    <div><b>Evidence</b>19 of 25 home-page images lack meaningful alt text; the page has no h2 headings, while the Castbox embed adds 21 h1s.</div>
+    <div><b>In the redesign</b>18px reading text, 44px touch targets, visible focus, a skip link, pause for the moving question strip, dark mode, and zero violations in an automated axe check (WCAG 2.2 AA) on every page in light and dark.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> Add alt text in the Media Library; increase base font size in the theme customizer.</div>
+  </div>
+</section>
+
+<section class="up">
+  <h2>Honest freshness and small fixes</h2>
+  <div class="facts">
+    <div><b>Problem</b>The podcast page says “new episodes are added frequently”, but the last episode was 22 June 2021 (Apple lists the show as 2019–2021). Kingdom Character says “check back for updates” with no way to be told.</div>
+    <div><b>Evidence</b>Episode dates; Apple Podcasts listing (5.0 stars, 3 ratings). Typos: “What is it important to go to church?” in Episode 040, plus the study page above.</div>
+    <div><b>In the redesign</b>The archive is presented as a library (“41 episodes, 2019–2021”). The devotional page offers a “notify me when it’s published” sign-up.</div>
+    <div><b>On WordPress</b><span class="eff e1">Easy</span> Edit the wording, fix the typos, add a Jetpack or Mailchimp sign-up. If Kirk records again, the library simply grows.</div>
+  </div>
+</section>
+
+</div>
+
+<section>
+  <h2>Suggested order</h2>
+  <ol class="order">
+    <li><b>This week (Easy):</b> remove the dead listening services, fix the typos and Facebook link, move the question form to the top, add meta descriptions and alt text, remove the Facebook widget and slider.</li>
+    <li><b>Next (Medium):</b> tag every episode by topic and add the answers library; install a podcast plugin for the player, schema and feed.</li>
+    <li><b>Then:</b> add transcripts to each post, starting with the most-played episodes.</li>
+    <li><b>When ready (Bigger):</b> a new or child theme for the mobile header and the player that keeps playing between pages.</li>
+  </ol>
+  <p class="note">About this preview: it is a working redesign built from Kirk’s real episodes, questions, photo and links, separate from his live site, which was not touched. Its question form sends nothing, four episodes play on the page (the rest link to Apple, Spotify, YouTube and the MP3), and transcripts are automatic captions, lightly cleaned.</p>
+</section>
+
+<section style="border:0">
+  <h2>How this was checked</h2>
+  <p>Research covered every page and all 41 episode posts on kirkvan.com, the YouTube channel, Apple and Spotify listings, archive.org download counts, and peer sites (Ask Pastor John, GotQuestions, BibleProject). The redesign then had three review passes on desktop (1366px) and phone (360–390px), plus 700px. Each pass loaded every page, clicked through search, filters, sorting, the player (play, seek, speed, resume), the ask form (errors and success), study progress and the phone menu. All 1,553 internal links resolve, every outside link opens in a new tab, there are no console errors, and nothing scrolls sideways.</p>
+</section>
+
+</div>
+</main>
+<footer class="pad"><div class="wrap">Prepared for Kirk VanOoteghem, Bible FAQ with Kirk Van. Screenshots of kirkvan.com taken 3 December 2026.</div></footer>
+</body>
+</html>
