@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="195 85 400 387" role="img" aria-label="Bible FAQ">
+<defs><path id="b" d="M265,95 H480 A60,60 0 0 1 540,155 V280 A60,60 0 0 1 480,340 H348 L275,415 V340 H265 A60,60 0 0 1 205,280 V155 A60,60 0 0 1 265,95Z"/>
+<mask id="m"><rect x="190" y="80" width="420" height="400" fill="#fff"/><use href="#b" fill="#000" stroke="#000" stroke-width="22"/></mask></defs>
+<path mask="url(#m)" fill="#555" d="M360,160 H525 A60,60 0 0 1 585,220 V340 A60,60 0 0 1 525,400 H522 V462 L452,400 H360 A60,60 0 0 1 300,340 V220 A60,60 0 0 1 360,160Z"/>
+<use href="#b" fill="#065FD5"/>
+<path fill="#fff" d="M240,150 Q245,138 262,138 Q330,134 372,152 Q414,134 482,138 Q499,138 504,150 V262 Q440,248 372,282 Q304,248 240,262 Z"/>
+<path stroke="#065FD5" stroke-width="20" stroke-linecap="round" fill="none" d="M372,176 V262 M338,206 H406"/>
+</svg>
